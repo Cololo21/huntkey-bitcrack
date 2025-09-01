@@ -40,7 +40,6 @@ def load_progress(gpu_id, default_start):
             return int(data.get(str(gpu_id), f"{default_start:x}"), 16)
     return default_start
 
-# ----------------------
 # Barra de progreso con ETA, velocidad, claves probadas y restantes
 # ----------------------
 def print_dashboard(progress_dict, start_times, gpu_progress, gpu_end, last_progress, gpu_start):
@@ -75,7 +74,12 @@ def print_dashboard(progress_dict, start_times, gpu_progress, gpu_end, last_prog
         output_lines.append(f"[GPU {gpu_id}] |{bar}| {percent:3.3f}% ETA: {eta_str} Speed: {speed_str} Probadas: {probadas:,} Restantes: {restantes:,}")
 
     output_lines.append(f"Total claves probadas: {total_done:,} / {total_keys:,}  Claves restantes: {total_remaining:,}")
-    print("\033[F" * (NUM_GPUS + 1), end="")
+
+    def clear_lines(n):
+        for _ in range(n):
+            print("\033[F\033[K", end="")
+
+    clear_lines(NUM_GPUS + 1)
     for line in output_lines:
         print(line)
 
@@ -181,3 +185,5 @@ if __name__ == "__main__":
     start_keyhunt_dashboard_reverse()
     elapsed = time.time() - start_time
     print(f"Tiempo total de ejecución: {int(elapsed // 3600)}h {int((elapsed % 3600) // 60)}m {int(elapsed % 60)}s")
+
+
